@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    overflow: hidden;
+    color: white;
+}
+
+.card {
+    width: 90%;
+    max-width: 450px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.17);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 23px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background: #ff1744;
+    color: white;
+}
+
+.yes2 {
+    background: white;
+    color: #ff1744;
+}
+
+#ending {
+    display: none;
+}
+
+.ring {
+    font-size: 75px;
+    animation: heartbeat 1s infinite;
+}
+
+.floating {
+    position: absolute;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="proposal">
+
+    <div class="heart">❤️</div>
+
+    <h1>Hey, My Favourite Person!</h1>
+
+    <p>
+        I have something special to ask you...
+        <br><br>
+        Every moment with you feels magical.
+        You make my world brighter, my smile bigger
+        and my heart happier.
+        <br><br>
+        So, I have just ONE question...
+        <br><br>
+        <strong>Will you marry me? 💍</strong>
+    </p>
+
+    <button class="yes" onclick="sayYes()">YES ❤️</button>
+
+    <button class="yes2" onclick="sayYes()">YES, OF COURSE! 💍</button>
+
+</div>
+
+<div class="card" id="ending">
+
+    <div class="ring">💍</div>
+
+    <h1>YOU SAID YES!!! ❤️</h1>
+
+    <p>
+        And just like that...
+        <br>
+        My favourite dream became reality.
+        <br><br>
+        I don't promise a perfect life,
+        but I promise to choose you,
+        love you and stand beside you
+        through every chapter.
+        <br><br>
+        <strong>Forever starts with YOU. ♾️</strong>
+    </p>
+
+    <h2>❤️ WE'RE A FOREVER STORY ❤️</h2>
+
+</div>
+
+<canvas id="celebration"></canvas>
+
+<script>
+function sayYes() {
+    document.getElementById("proposal").style.display = "none";
+    document.getElementById("ending").style.display = "block";
+    document.body.style.background =
+        "linear-gradient(135deg, #ff0844, #ffb199, #a18cd1)";
+
+    startCelebration();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️", "💖", "💕", "💗", "✨"][
+        Math.floor(Math.random() * 5)
+    ];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 350);
+
+function startCelebration() {
+    const canvas = document.getElementById("celebration");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for (let i = 0; i < 180; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 7 + 3,
+            speed: Math.random() * 4 + 2,
+            color: ["#fff", "#ff1744", "#ffd700", "#ff69b4"][
+                Math.floor(Math.random() * 4)
+            ]
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+
+            p.y += p.speed;
+            if (p.y > canvas.height) {
+                p.y = -10;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+window.addEventListener("resize", () => {
+    const canvas = document.getElementById("celebration");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
